@@ -18,7 +18,8 @@
     'projets/projet-05-lander.html',
     'projets/projet-06-twin-clash.html',
     'projets/projet-07-face-to-face.html',
-    'projets/projet-08-friends-3d.html'
+    'projets/projet-08-friends-3d.html',
+    'projets/projet-09-frostbite.html'
   ];
 
   var grid = document.getElementById('projectGrid');

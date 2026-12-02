@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f2">
+  <script>
+    (function() {
+      var savedTheme = localStorage.getItem('theme');
+      if (savedTheme) {
+        document.documentElement.style.colorScheme = savedTheme;
+      }
+    })();
+  </script>
+  <meta name="description" content="Étude de cas : Project Permafrost: Frostbite — jeu de survie et de déduction sociale en solo sous Unity, avec des PNJ pilotés par un LLM local (Ollama). Réalisé avec un agent IA et des serveurs MCP. Par Quentin De Graeve.">
+  <title>09 — Frostbite / Quentin De Graeve</title>
+  <script src="../js/head.js"></script>
+  <link rel="stylesheet" href="../css/page-projet.css">
+  <!-- Google tag (gtag.js) -->
+  <script src="../js/analytics.js"></script>
+</head>
+<body>
+<div class="site-root">
+
+  <!-- Nav -->
+  <nav class="page-nav" aria-label="Navigation page projet">
+    <div class="wrap">
+      <a class="page-nav-back" href="../index.html#projets"><span class="arrow">←</span> Retour aux projets</a>
+      <span class="page-nav-brand">Carnet d'ingénierie</span>
+      <div class="page-nav-right">
+        <span class="page-nav-num">Étude 09 / 09</span>
+        <button id="themeToggle" class="theme-toggle-btn" aria-label="Changer le thème" title="Changer le thème">
+          <span class="theme-icon-light" aria-hidden="true">☼</span>
+          <span class="theme-icon-dark" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="proj-hero">
+      <div class="wrap proj-hero-inner">
+        <div>
+          <div class="proj-eyebrow"><span class="proj-eyebrow-line"></span> Jeu Unity · LLM local · Agent IA</div>
+          <h1>Frostbite,<br>survivre au froid et <em>démasquer l'imposteur.</em></h1>
+          <p class="proj-hero-desc">Un jeu de survie et de déduction sociale en solo : cinq personnes isolées par un blizzard, quatre PNJ dont les dialogues sont écrits en direct par un LLM local, et un imposteur parmi eux. Le jeu a été construit avec un agent IA spécialisé et des serveurs MCP.</p>
+          <a class="proj-cta" href="https://thetwinclash.itch.io/frostbite" target="_blank" rel="noopener">Jouer sur itch.io <span>↗</span></a>
+        </div>
+        <div class="proj-meta-block">
+          <div class="proj-meta-item">
+            <span class="proj-meta-label">Statut</span>
+            <span class="proj-meta-value">Publié · version 1.0 sur itch.io</span>
+          </div>
+          <div class="proj-meta-item">
+            <span class="proj-meta-label">Genre</span>
+            <span class="proj-meta-value">Action · Survie · Déduction sociale · Unity 2D top-down</span>
+          </div>
+          <div class="proj-meta-item">
+            <span class="proj-meta-label">Technologies</span>
+            <div class="proj-tags">
+              <span class="proj-tag">Unity 6 · C#</span>
+              <span class="proj-tag">Ollama</span>
+              <span class="proj-tag">ComfyUI</span>
+              <span class="proj-tag">Z-Image Turbo</span>
+              <span class="proj-tag">ACE-Step 1.5</span>
+              <span class="proj-tag">MCP</span>
+              <span class="proj-tag">Python</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Corps -->
+    <div class="proj-body">
+      <div class="wrap proj-body-grid">
+
+        <aside class="proj-sidebar">
+          <nav aria-label="Sections de l'étude">
+            <p class="proj-sidebar-title">Sommaire</p>
+            <a href="#jeu">Le jeu</a>
+            <a href="#video">Vidéo</a>
+            <a href="#captures">Captures</a>
+            <a href="#agent">Le GameDev Agent</a>
+            <a href="#mcp">Les serveurs MCP</a>
+            <a href="#sprites">Pipeline des sprites</a>
+            <a href="#audio">Pipeline audio</a>
+            <a href="#llm">Les PNJ et le LLM</a>
+            <a href="#code">Architecture du code</a>
+            <a href="#licences">IA et divulgation</a>
+          </nav>
+        </aside>
+
+        <article class="proj-content">
+          <span class="proj-status">Publié sur itch.io</span>
+
+          <h2 id="jeu">Le jeu</h2>
+          <p><strong>Project Permafrost: Frostbite</strong> est un jeu solo en Unity 2D vu du dessus. Une équipe de cinq personnes est isolée par un blizzard polaire autour d'un générateur. Le joueur est l'un d'eux ; les quatre autres sont des <strong>PNJ pilotés par un LLM local</strong> (Ollama). L'un d'eux est l'<strong>imposteur</strong> et sabote l'équipe.</p>
+          <p>Chaque partie alterne deux phases :</p>
+          <ul>
+            <li><strong>La nuit (120 s).</strong> Le générateur consomme du carburant et chauffe une zone autour de lui. Hors de cette zone, la température du corps baisse jusqu'à la mort par le froid. Il faut ramasser des jerricans (qui ralentissent de 40 %), ravitailler le générateur et, au besoin, émettre un signal d'aide.</li>
+            <li><strong>Le Conclave du matin.</strong> Rapport des morts, déclarations de chaque PNJ, débat libre où le joueur écrit et où les PNJ répondent via le LLM, puis vote. Le plus voté est banni.</li>
+          </ul>
+          <p>On gagne en bannissant l'imposteur. On perd si le joueur est banni ou gelé, si le générateur tombe à 0 % ou si tous les PNJ meurent. Bannir un innocent fait passer à la nuit suivante.</p>
+          <a class="proj-cta" href="https://thetwinclash.itch.io/frostbite" target="_blank" rel="noopener">Page itch.io de Frostbite <span>↗</span></a>
+
+          <h2 id="video">Vidéo</h2>
+          <div class="proj-video">
+            <iframe src="https://www.youtube.com/embed/9sKTXjM-_h8" title="Frostbite — présentation et gameplay" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <p><a href="https://www.youtube.com/watch?v=9sKTXjM-_h8" target="_blank" rel="noopener">Voir la vidéo sur YouTube ↗</a></p>
+
+          <h2 id="captures">Captures</h2>
+          <div class="proj-gallery">
+            <figure>
+              <img src="../images/frostbite/menu.png" alt="Menu principal de Frostbite : titre givré, aurore boréale et petite station éclairée dans la neige" loading="lazy">
+              <figcaption>Menu principal, fond animé généré par code</figcaption>
+            </figure>
+            <figure>
+              <img src="../images/frostbite/conclave.png" alt="Écran du Conclave du matin : portraits des survivants, débat, vote et verdict" loading="lazy">
+              <figcaption>Le Conclave : débat et vote avec les PNJ</figcaption>
+            </figure>
+            <figure>
+              <img src="../images/frostbite/ollama-config.png" alt="Écran de configuration d'Ollama avec banc d'essai du dialogue des PNJ" loading="lazy">
+              <figcaption>Configuration d'Ollama et banc d'essai des PNJ</figcaption>
+            </figure>
+          </div>
+
+          <h2 id="agent">Le GameDev Agent</h2>
+          <p>Le jeu a été développé avec <strong>Bob</strong>, dans un mode personnalisé nommé <strong>GameDev Agent</strong>. C'est un agent de développement de jeux Unity, décrit comme modulaire, local-first, mesurable et sécurisé : il transforme une intention en langage naturel en plan de travail, modifie le projet, exécute les vérifications et présente des résultats réels.</p>
+          <p>Ses règles de travail sont strictes :</p>
+          <ul>
+            <li>ne jamais dire qu'une opération a réussi sans l'avoir vérifié (compilation, tests, présence des fichiers, code de sortie) ;</li>
+            <li>lire un fichier avant de le modifier et consulter <code>git status</code> avant toute modification ;</li>
+            <li>implémenter un jalon à la fois, avec ses tests ;</li>
+            <li>clés API uniquement par variables d'environnement, et confirmation avant tout appel payant ;</li>
+            <li>un asset généré n'est pas « prêt » parce que la génération a réussi : il faut vérifier format, taille, échelle, puis consigner prompt, fournisseur et licence.</li>
+          </ul>
+          <p>L'agent s'appuie sur des <strong>skills</strong> spécialisés :</p>
+          <table class="proj-keys">
+            <tr><th>Skill</th><th>Usage</th></tr>
+            <tr><td><code>game-designer</code></td><td>Boucle de jeu, règles, équilibrage, GDD</td></tr>
+            <tr><td><code>csharp-developer</code></td><td>Scripts C# Unity avec tests</td></tr>
+            <tr><td><code>debugger</code></td><td>Bugs, erreurs de compilation, exceptions</td></tr>
+            <tr><td><code>unity-tester</code></td><td>Compilation et tests en batchmode</td></tr>
+            <tr><td><code>build-manager</code></td><td>Build Windows vérifié</td></tr>
+            <tr><td><code>audio-generator</code> · <code>sfx-library</code></td><td>Sons, musiques, bibliothèque CC0</td></tr>
+            <tr><td><code>cost-manager</code></td><td>Estimation des coûts avant appel payant</td></tr>
+          </table>
+          <p>Limite connue : l'agent ne peut pas compiler en batchmode tant que l'éditeur Unity est ouvert. La validation se fait alors en lisant le journal de l'éditeur après recompilation, et certaines étapes (« cuisson » des scènes via les menus <code>Permafrost/…</code>) restent manuelles.</p>
+
+          <h2 id="mcp">Les serveurs MCP</h2>
+          <p>Cinq serveurs MCP sont déclarés, mais Frostbite est un jeu 2D : seuls trois ont servi.</p>
+          <table class="proj-keys">
+            <tr><th>Serveur</th><th>Rôle</th><th>Utilisé</th></tr>
+            <tr><td><code>gamedev-mcp</code></td><td>Build Unity, vérification de build, validation et normalisation audio</td><td>Oui</td></tr>
+            <tr><td><code>sfxmint</code></td><td>Effets sonores libres de droits (CC0)</td><td>Oui</td></tr>
+            <tr><td><code>comfyui</code></td><td>Pilote un ComfyUI local : images, musiques</td><td>Oui</td></tr>
+            <tr><td><code>blender</code></td><td>Modélisation 3D</td><td>Non (jeu 2D)</td></tr>
+            <tr><td><code>pixel-art</code></td><td>Éditeur de pixel art</td><td>Non (style peint)</td></tr>
+          </table>
+          <p>Les outils de lecture sont pré-autorisés, pas les outils payants ou à effet de bord, et aucune clé n'est stockée dans la configuration. Pour les sons, l'ordre de priorité est : bibliothèque SFXMint, puis génération SFXMint, puis génération ComfyUI.</p>
+
+          <h2 id="sprites">Pipeline des sprites</h2>
+          <p>Le style est une <strong>illustration 2D peinte</strong>, pas du pixel art. Un préfixe de style et un prompt négatif communs sont appliqués à chaque génération pour garder la cohérence.</p>
+          <ol>
+            <li><strong>Génération</strong> des images avec Z-Image Turbo, pilotées par le MCP <code>comfyui</code>.</li>
+            <li><strong>Détourage</strong> avec BiRefNet pour obtenir un fond transparent.</li>
+            <li><strong>Post-traitement en Python</strong> : recadrage, mise à l'échelle, animations de marche du joueur et des PNJ, animation de mort, cartes de pose pour guider la génération.</li>
+            <li><strong>Import Unity</strong> avec des paramètres reproductibles.</li>
+          </ol>
+          <p>Les 20 portraits (4 personnages × 5 expressions : Calme, Peur, Colère, Suspicion, Innocent, en 128×128) suivent ce pipeline. Le sol, les congères, les rochers et les clôtures, eux, sont générés par du code dans l'éditeur Unity, tout comme les fonds animés du menu et des écrans de fin.</p>
+
+          <h2 id="audio">Pipeline audio</h2>
+          <p>L'audio vient de trois sources, toutes tracées avec leur licence :</p>
+          <ul>
+            <li><strong>Synthèse numpy</strong> pour les bruits de pas, le gémissement, les dents qui claquent, le ravitaillement ou les rafales de vent, assemblés par un script Python qui rogne, normalise et convertit en OGG avec ffmpeg.</li>
+            <li><strong>SFXMint (CC0)</strong> pour le cœur battant, le signal radio, le vent et le ronronnement du générateur. Les originaux et leurs empreintes SHA256 sont conservés.</li>
+            <li><strong>ACE-Step 1.5</strong> via ComfyUI pour les six musiques (menu, nuit calme, nuit tendue, Conclave, victoire, défaite), à partir d'un prompt du type « dark ambient, cold atmospheric drone, sparse piano, icy textures, slow pulse, no drums, loopable ».</li>
+          </ul>
+          <p>Les boucles sont normalisées à −20 LUFS et les jingles à −18 LUFS. Un gestionnaire audio change musiques et ambiances selon la phase et l'état du joueur (carburant, hypothermie).</p>
+
+          <h2 id="llm">Les PNJ et le LLM</h2>
+          <ul>
+            <li><strong>Client.</strong> Le jeu appelle l'API locale d'Ollama (<code>http://localhost:11434</code>, modèle <code>llama3</code> par défaut, modifiable dans le menu). Un écran de configuration teste la connexion, liste les modèles installés et propose un banc d'essai pour le dialogue des PNJ.</li>
+            <li><strong>Prompt.</strong> Un constructeur assemble le contexte : rôle, personnalité, secret si le PNJ est l'imposteur, et mémoire.</li>
+            <li><strong>Mémoire.</strong> Chaque PNJ retient les lieux visités, les jerricans lâchés, les signaux entendus et les cadavres vus. Ces faits sont injectés dans le prompt, ce qui donne des accusations fondées sur ce qui s'est réellement passé.</li>
+            <li><strong>Réponse.</strong> Le LLM renvoie du JSON (dialogue public, émotion du visage, cible d'accusation, intention de vote, pensée secrète). L'émotion choisit le portrait affiché pendant le débat.</li>
+          </ul>
+
+          <h2 id="code">Architecture du code</h2>
+          <p>Les scripts C# sont organisés par domaine : <code>Core</code>, <code>Player</code>, <code>NPC</code>, <code>Generator</code>, <code>AI</code>, <code>GamePhase</code>, <code>UI</code>, <code>Weather</code>, <code>Audio</code> et <code>Editor</code>. Les systèmes communiquent par un bus d'événements, par exemple :</p>
+          <ul>
+            <li>changement de carburant → barre de carburant du HUD ;</li>
+            <li>personnage gelé → enregistrement des morts par le gestionnaire de jeu ;</li>
+            <li>jerrican lâché ou signal émis → réaction des PNJ ;</li>
+            <li>fin de nuit → transition vers le Conclave.</li>
+          </ul>
+          <p>Un script d'éditeur génère par code les prefabs, les assets et les scènes, via des menus <code>Permafrost/Build Entire Game</code> et <code>Permafrost/Bake…</code>. Le jeu est disponible en français et en anglais, avec paramètres audio, graphismes et touches, menu pause, météo (blizzard, neige, traces de pas, givre à l'écran) et écrans de fin animés.</p>
+
+          <h2 id="licences">IA et divulgation</h2>
+          <p>Les sons SFXMint, les musiques ACE-Step et les images Z-Image sont générés par IA. Comme le demandent Steam et itch.io, cette part d'IA est signalée.</p>
+
+        </article>
+
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span><strong>QD/</strong> — Quentin De Graeve</span>
+      <span>Étude 09 / Frostbite</span>
+      <a class="back-top" href="../index.html#projets">← Tous les projets</a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  (function() {
+    var themeToggle = document.getElementById('themeToggle');
+    if (themeToggle) {
+      themeToggle.addEventListener('click', function () {
+        var currentTheme = document.documentElement.style.colorScheme || 'light dark';
+        var activeTheme;
+        if (currentTheme === 'light') {
+          activeTheme = 'light';
+        } else if (currentTheme === 'dark') {
+          activeTheme = 'dark';
+        } else {
+          activeTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        var nextTheme = activeTheme === 'dark' ? 'light' : 'dark';
+        document.documentElement.style.colorScheme = nextTheme;
+        localStorage.setItem('theme', nextTheme);
+      });
+    }
+  })();
+</script>
+</body>
+</html>
