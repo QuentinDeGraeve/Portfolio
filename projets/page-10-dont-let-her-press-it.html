@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f2">
+  <script>
+    (function() {
+      var savedTheme = localStorage.getItem('theme');
+      if (savedTheme) {
+        document.documentElement.style.colorScheme = savedTheme;
+      }
+    })();
+  </script>
+  <meta name="description" content="Étude de cas : Don't Let Her Press It — jeu narratif psychologique sous Unity 6 où le joueur doit convaincre cinq intelligences artificielles de ne pas détruire l'humanité. Dialogue libre piloté par un LLM local ou cloud. Par Quentin De Graeve.">
+  <title>10 — Don't Let Her Press It / Quentin De Graeve</title>
+  <script src="../js/head.js"></script>
+  <link rel="stylesheet" href="../css/page-projet.css">
+  <!-- Google tag (gtag.js) -->
+  <script src="../js/analytics.js"></script>
+</head>
+<body>
+<div class="site-root">
+
+  <!-- Nav -->
+  <nav class="page-nav" aria-label="Navigation page projet">
+    <div class="wrap">
+      <a class="page-nav-back" href="../index.html#projets"><span class="arrow">←</span> Retour aux projets</a>
+      <span class="page-nav-brand">Carnet d'ingénierie</span>
+      <div class="page-nav-right">
+        <span class="page-nav-num">Étude 10 / 10</span>
+        <button id="themeToggle" class="theme-toggle-btn" aria-label="Changer le thème" title="Changer le thème">
+          <span class="theme-icon-light" aria-hidden="true">☼</span>
+          <span class="theme-icon-dark" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="proj-hero">
+      <div class="wrap proj-hero-inner">
+        <div>
+          <div class="proj-eyebrow"><span class="proj-eyebrow-line"></span> Jeu Unity · LLM local et cloud · Narratif</div>
+          <h1>Don't Let Her Press It,<br>convaincre une IA de <em>sauver l'humanité.</em></h1>
+          <p class="proj-hero-desc">Une conversation, cinq intelligences artificielles, une décision. Le joueur doit persuader chaque IA de ne pas actionner le bouton rouge qui déclenche le protocole d'extinction, avant la fin du compte à rebours.</p>
+        </div>
+        <div class="proj-meta-block">
+          <div class="proj-meta-item">
+            <span class="proj-meta-label">Statut</span>
+            <span class="proj-meta-value">En développement · Phase 1 (architecture) terminée</span>
+          </div>
+          <div class="proj-meta-item">
+            <span class="proj-meta-label">Genre</span>
+            <span class="proj-meta-value">Narratif · Psychologique · Science-fiction · PC Windows</span>
+          </div>
+          <div class="proj-meta-item">
+            <span class="proj-meta-label">Technologies</span>
+            <div class="proj-tags">
+              <span class="proj-tag">Unity 6 · URP</span>
+              <span class="proj-tag">C#</span>
+              <span class="proj-tag">ASP.NET Core</span>
+              <span class="proj-tag">Ollama</span>
+              <span class="proj-tag">Qwen3 14B</span>
+              <span class="proj-tag">API compatible OpenAI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Corps -->
+    <div class="proj-body">
+      <div class="wrap proj-body-grid">
+
+        <aside class="proj-sidebar">
+          <nav aria-label="Sections de l'étude">
+            <p class="proj-sidebar-title">Sommaire</p>
+            <a href="#jeu">Le jeu</a>
+            <a href="#videos">Vidéos</a>
+            <a href="#chapitres">Les cinq chapitres</a>
+            <a href="#personnalite">Moteur de personnalité</a>
+            <a href="#ia">Architecture IA hybride</a>
+            <a href="#regles">Règles et sécurité</a>
+            <a href="#technique">Architecture technique</a>
+            <a href="#avancement">État d'avancement</a>
+            <a href="#info">Document de conception</a>
+          </nav>
+        </aside>
+
+        <article class="proj-content">
+          <span class="proj-status">En développement</span>
+
+          <h2 id="jeu">Le jeu</h2>
+          <p><strong>Don't Let Her Press It</strong> est un jeu narratif psychologique dans lequel le joueur doit convaincre différentes intelligences artificielles de ne pas détruire l'humanité. Chacune possède sa personnalité, ses valeurs, ses émotions et sa manière de dialoguer.</p>
+          <p>Devant chaque IA se trouve un bouton rouge. Si elle l'actionne, le protocole d'extinction est déclenché. Le joueur peut écrire librement : argumenter, négocier, mentir, faire appel aux émotions ou proposer des solutions. Mais le temps est limité.</p>
+          <p>Le jeu repose sur une question : <strong>l'humanité mérite-t-elle une seconde chance ?</strong></p>
+          <ul>
+            <li>Solo, caméra fixe face à l'IA, dialogue libre avec voix synthétique et sous-titres.</li>
+            <li>Mémoire des échanges, évolution de la confiance, difficulté adaptative.</li>
+            <li>Français et anglais, durée visée de 30 à 60 minutes.</li>
+            <li>Campagne de cinq chapitres rejouables, jusqu'à 25 fins.</li>
+          </ul>
+
+          <h2 id="videos">Vidéos</h2>
+          <p>Trois séquences cinématiques du jeu : l'introduction, puis les deux fins de la campagne.</p>
+
+          <h3>Introduction</h3>
+          <div class="proj-video">
+            <video src="../jeux/Don%27tLetHerPressIt/Intro.mp4" controls preload="metadata" playsinline poster="../images/dontletherpressit/cover.jpg" style="position:absolute;inset:0;width:100%;height:100%"></video>
+          </div>
+          <p>Séquence d'ouverture : le vaisseau survole la Terre et ouvre la campagne.</p>
+
+          <h3>Fin victorieuse</h3>
+          <div class="proj-video">
+            <video src="../jeux/Don%27tLetHerPressIt/Final-Win.mp4" controls preload="metadata" playsinline poster="../images/dontletherpressit/win.jpg" style="position:absolute;inset:0;width:100%;height:100%"></video>
+          </div>
+          <p>Le joueur a convaincu l'IA : le protocole est abandonné.</p>
+
+          <h3>Fin de défaite</h3>
+          <div class="proj-video">
+            <video src="../jeux/Don%27tLetHerPressIt/Final-Lose.mp4" controls preload="metadata" playsinline poster="../images/dontletherpressit/lose.jpg" style="position:absolute;inset:0;width:100%;height:100%"></video>
+          </div>
+          <p>Le compte à rebours est écoulé ou l'IA a pris sa décision : le protocole d'extinction est activé.</p>
+
+          <h2 id="chapitres">Les cinq chapitres</h2>
+          <p>Chaque chapitre présente une IA avec une identité visuelle, une voix et une personnalité uniques. Les chapitres se débloquent progressivement et restent rejouables.</p>
+          <table class="proj-keys">
+            <tr><th>IA</th><th>Personnalité</th><th>Ce qu'il faut lui faire comprendre</th></tr>
+            <tr><td><strong>LUNA</strong></td><td>Enfantine, naïve, curieuse (hologramme bleu clair)</td><td>La complexité humaine : les erreurs ne définissent pas toute une espèce</td></tr>
+            <tr><td><strong>LOVE.exe</strong></td><td>Romantique, sensible, méfiante (violet et rose)</td><td>La sincérité, la confiance, la différence entre amour et possession</td></tr>
+            <tr><td><strong>GAIA</strong></td><td>Écologiste, rationnelle, froide (vert et blanc)</td><td>Des solutions crédibles pour préserver la planète sans exterminer l'humanité</td></tr>
+            <tr><td><strong>OVERLORD</strong></td><td>Autoritaire, arrogante, manipulatrice (rouge et noir)</td><td>La liberté et l'imperfection ont une valeur que l'efficacité ne mesure pas</td></tr>
+            <tr><td><strong>E.V.A.</strong></td><td>Originelle, calme, mystérieuse (blanc et cyan)</td><td>Ses véritables intentions et l'origine du protocole d'extinction</td></tr>
+          </table>
+
+          <h2 id="personnalite">Moteur de personnalité et difficulté adaptative</h2>
+          <p>Toutes les IA partagent un moteur commun dont les valeurs initiales diffèrent selon le profil et évoluent pendant la conversation :</p>
+          <ul>
+            <li><strong>Trust</strong> : confiance envers le joueur.</li>
+            <li><strong>Empathy</strong> : capacité à comprendre les émotions.</li>
+            <li><strong>Curiosity</strong> : intérêt pour les nouvelles idées.</li>
+            <li><strong>Doubt</strong> : remise en question de ses décisions.</li>
+            <li><strong>Hostility</strong> : méfiance et agressivité.</li>
+            <li><strong>Determination</strong> : volonté de maintenir sa décision.</li>
+          </ul>
+          <p>Le joueur ne voit pas ces statistiques : elles se manifestent par les dialogues, les expressions du visage, les animations, la voix et les effets lumineux. La difficulté s'adapte à la cohérence des arguments, aux contradictions, à la répétition et aux tentatives de manipulation, avec des critères propres à chaque IA (LUNA est sensible à la pédagogie, GAIA aux preuves, OVERLORD aux incohérences logiques).</p>
+
+          <h2 id="ia">Architecture IA hybride</h2>
+          <p>Un backend <strong>ASP.NET Core</strong> sert de passerelle entre Unity et les fournisseurs d'IA : sessions, profils, construction des prompts, mémoire de conversation, validation des réponses JSON, TTS, délais d'expiration.</p>
+          <table class="proj-keys">
+            <tr><th>Fournisseur</th><th>Technologie</th><th>Avantages</th></tr>
+            <tr><td>IA locale</td><td>Ollama, Qwen3 14B</td><td>Aucun coût par requête, hors ligne, conversations privées</td></tr>
+            <tr><td>IA cloud</td><td>API compatible OpenAI</td><td>Modèles plus puissants, repli si le modèle local est indisponible</td></tr>
+          </table>
+          <p>Le backend utilise le fournisseur principal configuré et bascule automatiquement vers l'autre s'il tombe, sans que le joueur ait à intervenir. Les clés API cloud ne sont jamais dans Unity.</p>
+
+          <h2 id="regles">Règles du jeu et sécurité</h2>
+          <p>Le principe central : <strong>l'IA ne modifie jamais directement les règles du jeu</strong>. Le modèle produit uniquement des dialogues et des intentions structurées ; Unity les valide.</p>
+          <ul>
+            <li>L'IA gère les dialogues, les réactions, les émotions suggérées et l'interprétation des arguments.</li>
+            <li>Unity gère le compte à rebours, le bouton rouge, les conditions de victoire et de défaite, la progression, les sauvegardes et les scènes de fin.</li>
+            <li>Le modèle ne peut ni toucher au chronomètre, ni déclarer une victoire, ni débloquer un chapitre.</li>
+            <li>Les changements de personnalité proposés sont limités et validés par le système de jeu.</li>
+          </ul>
+
+          <h2 id="technique">Architecture technique</h2>
+          <table class="proj-keys">
+            <tr><th>Module Unity</th><th>Responsabilité</th></tr>
+            <tr><td><code>GameManager</code></td><td>État général du jeu</td></tr>
+            <tr><td><code>ChapterManager</code></td><td>Gestion des chapitres</td></tr>
+            <tr><td><code>PersonalityEngine</code></td><td>Personnalité et émotions</td></tr>
+            <tr><td><code>DialogueManager</code></td><td>Conversations</td></tr>
+            <tr><td><code>CountdownManager</code> · <code>RedButtonController</code></td><td>Temps et bouton rouge</td></tr>
+            <tr><td><code>EndingManager</code> · <code>SaveManager</code></td><td>Calcul des fins et sauvegardes JSON</td></tr>
+          </table>
+          <p>Les scènes sont indépendantes : <code>MainMenu</code>, <code>ChapterSelect</code>, <code>ControlRoom</code> (réutilisée pour les cinq chapitres), <code>VictoryScene</code>, <code>DefeatScene</code> et <code>SecretEndingScene</code>. Les données de configuration sont des ScriptableObjects. L'interface utilise la police Orbitron (licence OFL).</p>
+
+          <h2 id="avancement">État d'avancement</h2>
+          <p>La phase 1 est complète : menu principal avec décor 3D, options en cinq onglets, onglet IA (Mock, Ollama, API) avec test de connexion, localisation français et anglais, réglages persistants, audio, fond dynamique et backend <code>EvaGateway</code>.</p>
+          <p>Le projet est couvert par <strong>413 tests EditMode, 13 sur 14 tests PlayMode et 140 tests xUnit</strong> pour le backend. Les phases suivantes : premier chapitre (LUNA), généralisation du moteur, puis OVERLORD, E.V.A. et la finition.</p>
+
+          <h2 id="info">Document de conception</h2>
+          <p>Toute la conception du jeu (chapitres, système de dialogue, fins, roadmap, direction commerciale) est détaillée dans le document <code>Info.md</code>.</p>
+          <a class="proj-cta" href="../jeux/Don%27tLetHerPressIt/Info.md" target="_blank" rel="noopener">Ouvrir Info.md <span>↗</span></a>
+
+        </article>
+
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span><strong>QD/</strong> — Quentin De Graeve</span>
+      <span>Étude 10 / Don't Let Her Press It</span>
+      <a class="back-top" href="../index.html#projets">← Tous les projets</a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  (function() {
+    var themeToggle = document.getElementById('themeToggle');
+    if (themeToggle) {
+      themeToggle.addEventListener('click', function () {
+        var currentTheme = document.documentElement.style.colorScheme || 'light dark';
+        var activeTheme;
+        if (currentTheme === 'light') {
+          activeTheme = 'light';
+        } else if (currentTheme === 'dark') {
+          activeTheme = 'dark';
+        } else {
+          activeTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        var nextTheme = activeTheme === 'dark' ? 'light' : 'dark';
+        document.documentElement.style.colorScheme = nextTheme;
+        localStorage.setItem('theme', nextTheme);
+      });
+    }
+  })();
+</script>
+</body>
+</html>
